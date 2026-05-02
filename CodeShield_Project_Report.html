@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeShield - Project Report</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px;
+            background-color: #f9f9f9;
+        }
+        .container {
+            background-color: #fff;
+            padding: 40px 60px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            text-align: center;
+            font-size: 1.2em;
+            color: #7f8c8d;
+            margin-bottom: 40px;
+        }
+        h2 {
+            color: #34495e;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+            margin-top: 40px;
+        }
+        h3 {
+            color: #2980b9;
+        }
+        ul {
+            margin-bottom: 20px;
+        }
+        li {
+            margin-bottom: 10px;
+        }
+        .highlight {
+            background-color: #f1f8ff;
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            margin: 20px 0;
+            font-style: italic;
+        }
+        @media print {
+            body {
+                background-color: #fff;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+                padding: 0;
+            }
+            .page-break {
+                page-break-before: always;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>CodeShield</h1>
+    <div class="subtitle">Static Application Security Testing (SAST) Analyzer for Java</div>
+
+    <div class="highlight">
+        <strong>Abstract:</strong> CodeShield is a standalone desktop application designed to detect security vulnerabilities in Java source code. It utilizes a dual-engine approach—combining Regular Expression (Regex) pattern matching with custom Source-Sink Taint Analysis—to identify insecure coding practices before deployment.
+    </div>
+
+    <h2>1. Introduction</h2>
+    <p>In the modern software development lifecycle, security vulnerabilities are often discovered late, leading to increased mitigation costs and potential data breaches. <strong>CodeShield</strong> addresses this by providing developers with an automated, local tool to scan Java source code for vulnerabilities such as SQL Injections, Command Injections, and Hardcoded Credentials.</p>
+    <p>Unlike cloud-based analyzers, CodeShield runs entirely on the local machine using an embedded database, ensuring that proprietary source code never leaves the developer's environment.</p>
+
+    <h2>2. Enterprise Features</h2>
+    <ul>
+        <li><strong>Secure User Authentication:</strong> Includes a fully functional login system integrated with the SQLite backend to enforce authorized access, proving stateful application management.</li>
+        <li><strong>Real-Time Background Monitoring:</strong> Implements Java concurrency and multithreading (<code>WatchService</code>) to run a background daemon that monitors a selected directory for new or modified Java files and automatically scans them upon saving.</li>
+        <li><strong>Scan History & Analytics:</strong> A dedicated dashboard tab pulling historical scan metrics from the relational database to track vulnerability trends over time.</li>
+        <li><strong>Dual-Engine Scanning:</strong> Employs both static pattern matching and dynamic data-flow tracking (taint analysis).</li>
+        <li><strong>Dynamic Rule Management:</strong> Users can dynamically Create, Read, Update, and Delete (CRUD) regex rules through the UI without recompiling the application.</li>
+        <li><strong>Custom Code Tokenizer:</strong> Features a custom pre-processor that strips comments (inline and block) from the source code while preserving line numbers for accurate reporting.</li>
+    </ul>
+
+    <h2>3. System Architecture</h2>
+    <p>The application is built using a modular Object-Oriented structure, separating concerns into distinct layers:</p>
+    <ul>
+        <li><strong>UI Layer (View):</strong> Java Swing components including <code>LoginFrame</code>, <code>MainFrame</code>, <code>HistoryPanel</code>, and <code>RuleEditorPanel</code>.</li>
+        <li><strong>Engine Layer (Controller):</strong> The core logic containing the <code>DirectoryWatcher</code> (for background multithreading), <code>PatternMatcher</code>, and <code>SourceSinkMatcher</code>.</li>
+        <li><strong>Database Layer (DAO):</strong> Data Access Objects (<code>UserDAO</code>, <code>RuleDAO</code>, <code>ScanHistoryDAO</code>) that interact with the SQLite database.</li>
+        <li><strong>Model Layer:</strong> Plain Old Java Objects (POJOs) like <code>VulnerabilityRule</code> and <code>ScanResult</code> that transfer data between layers.</li>
+    </ul>
+
+    <div class="page-break"></div>
+
+    <h2>4. Core Algorithm: Taint Analysis</h2>
+    <p>The most advanced component of CodeShield is its intra-method Data-Flow engine. It detects vulnerabilities using <strong>Taint Propagation</strong>:</p>
+    <ol>
+        <li><strong>Source Detection:</strong> The engine identifies when untrusted data enters the application (e.g., via <code>Scanner.nextLine()</code> or <code>request.getParameter()</code>). The receiving variable is flagged as "Tainted".</li>
+        <li><strong>Propagation Tracking:</strong> If the tainted variable is assigned to another variable or concatenated into a string, the engine propagates the taint status to the new variable.</li>
+        <li><strong>Sink Detection:</strong> The engine monitors dangerous execution points (e.g., <code>Statement.executeQuery()</code> or <code>Runtime.exec()</code>). If a tainted variable is passed as an argument to a sink, a critical vulnerability is flagged.</li>
+    </ol>
+    <p>The algorithm is designed to prevent false positives by ignoring sink executions that only use safely hardcoded constant strings.</p>
+
+    <h2>5. Vulnerabilities Detected</h2>
+    <p>CodeShield is pre-configured to detect several critical categories of vulnerabilities mapped to the Common Weakness Enumeration (CWE) system:</p>
+    <ul>
+        <li><strong>SQL Injection (CWE-89):</strong> Detected via taint analysis reaching <code>executeQuery</code>.</li>
+        <li><strong>Command Injection (CWE-78):</strong> Detected via taint analysis reaching <code>Runtime.exec</code>.</li>
+        <li><strong>Path Traversal (CWE-22):</strong> Detected via taint analysis reaching <code>FileWriter</code>.</li>
+        <li><strong>Hardcoded Passwords (CWE-259):</strong> Detected via customizable Regex rules.</li>
+        <li><strong>Empty Catch Blocks (CWE-395):</strong> Detected via customizable Regex rules.</li>
+    </ul>
+
+    <h2>6. Conclusion and Future Scope</h2>
+    <p>CodeShield successfully demonstrates the implementation of a localized Static Application Security Testing tool. By combining a persistent database architecture with custom text-parsing and data-flow algorithms, it serves as an effective mechanism for early vulnerability detection.</p>
+    <p><strong>Future Scope:</strong></p>
+    <ul>
+        <li>Implementing an Abstract Syntax Tree (AST) parser to support <em>Inter-method</em> taint analysis (tracking variables across different functions and files).</li>
+        <li>Expanding the regex database to support multiple programming languages beyond Java.</li>
+        <li>Developing IDE plugins (e.g., for VS Code or IntelliJ) to scan code in real-time as the developer types.</li>
+    </ul>
+</div>
+
+</body>
+</html>
