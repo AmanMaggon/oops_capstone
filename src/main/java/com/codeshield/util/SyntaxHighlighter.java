@@ -5,7 +5,6 @@ import javax.swing.text.*;
 import java.awt.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import com.codeshield.ui.ThemeManager;
 
 public class SyntaxHighlighter {
 
@@ -30,14 +29,14 @@ public class SyntaxHighlighter {
 
         // Reset text style
         SimpleAttributeSet defaultAttr = new SimpleAttributeSet();
-        Color defaultColor = ThemeManager.isDarkMode ? Color.WHITE : Color.BLACK;
+        Color defaultColor = Color.BLACK;
         StyleConstants.setForeground(defaultAttr, defaultColor);
         StyleConstants.setBold(defaultAttr, false);
         doc.setCharacterAttributes(0, text.length(), defaultAttr, true);
 
         // Highlight Keywords
         SimpleAttributeSet keywordAttr = new SimpleAttributeSet();
-        Color keywordColor = ThemeManager.isDarkMode ? new Color(100, 150, 255) : new Color(0, 0, 255);
+        Color keywordColor = new Color(0, 0, 255);
         StyleConstants.setForeground(keywordAttr, keywordColor);
         StyleConstants.setBold(keywordAttr, true);
 
@@ -50,7 +49,7 @@ public class SyntaxHighlighter {
 
         // Highlight Strings
         SimpleAttributeSet stringAttr = new SimpleAttributeSet();
-        Color stringColor = ThemeManager.isDarkMode ? new Color(100, 200, 100) : new Color(0, 128, 0);
+        Color stringColor = new Color(0, 128, 0);
         StyleConstants.setForeground(stringAttr, stringColor);
         Pattern strPattern = Pattern.compile("\".*?\"");
         Matcher strMatcher = strPattern.matcher(text);

@@ -15,6 +15,11 @@ import java.util.stream.Stream;
 
 public class CodeScanner {
 
+    // Scanner orchestrates:
+    // 1. File reading
+    // 2. Pattern matching
+    // 3. Source-sink analysis
+    // 4. Result generation
     private RuleEngine ruleEngine;
 
     public CodeScanner() {

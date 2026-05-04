@@ -17,6 +17,7 @@ import java.nio.file.Paths;
 import java.util.HashMap;
 import java.util.Map;
 
+// This panel displays the loaded source code and highlights vulnerable lines
 public class CodeViewerPanel extends JPanel {
 
     private JTextPane textPane;

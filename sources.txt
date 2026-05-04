@@ -1,9 +1,7 @@
 D:\oops-capstone\src\main\java\com\codeshield\db\DBConnection.java
 D:\oops-capstone\src\main\java\com\codeshield\db\RuleDAO.java
 D:\oops-capstone\src\main\java\com\codeshield\db\ScanHistoryDAO.java
-D:\oops-capstone\src\main\java\com\codeshield\db\UserDAO.java
 D:\oops-capstone\src\main\java\com\codeshield\engine\CodeScanner.java
-D:\oops-capstone\src\main\java\com\codeshield\engine\DirectoryWatcher.java
 D:\oops-capstone\src\main\java\com\codeshield\engine\FileTokenizer.java
 D:\oops-capstone\src\main\java\com\codeshield\engine\PatternMatcher.java
 D:\oops-capstone\src\main\java\com\codeshield\engine\RuleEngine.java
@@ -18,11 +16,8 @@ D:\oops-capstone\src\main\java\com\codeshield\ui\DashboardPanel.java
 D:\oops-capstone\src\main\java\com\codeshield\ui\DetailPanel.java
 D:\oops-capstone\src\main\java\com\codeshield\ui\FindingsPanel.java
 D:\oops-capstone\src\main\java\com\codeshield\ui\HistoryPanel.java
-D:\oops-capstone\src\main\java\com\codeshield\ui\LoginFrame.java
 D:\oops-capstone\src\main\java\com\codeshield\ui\MainFrame.java
-D:\oops-capstone\src\main\java\com\codeshield\ui\RegisterFrame.java
 D:\oops-capstone\src\main\java\com\codeshield\ui\RuleEditorPanel.java
-D:\oops-capstone\src\main\java\com\codeshield\ui\ThemeManager.java
 D:\oops-capstone\src\main\java\com\codeshield\util\ReportExporter.java
 D:\oops-capstone\src\main\java\com\codeshield\util\SyntaxHighlighter.java
 D:\oops-capstone\src\main\java\test\TestAddRule.java

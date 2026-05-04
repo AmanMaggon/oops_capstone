@@ -7,6 +7,7 @@ import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.util.List;
 
+// This panel displays the history of previous scans
 public class HistoryPanel extends JPanel {
 
     private JTable table;

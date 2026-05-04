@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+// This class runs regex patterns against code to find basic vulnerabilities
 public class PatternMatcher {
 
     public static List<ScanResult> match(List<String> lines, String filePath, List<VulnerabilityRule> rules) {

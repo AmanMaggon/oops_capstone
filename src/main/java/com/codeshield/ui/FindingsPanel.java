@@ -12,6 +12,7 @@ import java.awt.*;
 import java.util.List;
 import java.util.stream.Collectors;
 
+// This panel shows detected vulnerabilities in a searchable table
 public class FindingsPanel extends JPanel {
 
     private JTable table;
@@ -81,7 +82,9 @@ public class FindingsPanel extends JPanel {
         table.getSelectionModel().addListSelectionListener(e -> {
             if (!e.getValueIsAdjusting()) {
                 int viewRow = table.getSelectedRow();
-                if (viewRow >= 0 && currentResults != null) {
+                if (viewRow < 0) return; // Safety check
+                
+                if (currentResults != null) {
                     int modelRow = table.convertRowIndexToModel(viewRow);
                     ScanResult result = currentResults.get(modelRow);
                     this.detailPanel.updateDetails(result);
@@ -164,17 +167,17 @@ public class FindingsPanel extends JPanel {
             String severity = (String) table.getModel().getValueAt(table.convertRowIndexToModel(row), 0);
             
             if ("CRITICAL".equals(severity)) {
-                c.setBackground(ThemeManager.isDarkMode ? new Color(139, 0, 0) : new Color(255, 180, 180));
-                c.setForeground(ThemeManager.isDarkMode ? Color.WHITE : Color.BLACK);
+                c.setBackground(new Color(255, 180, 180));
+                c.setForeground(Color.BLACK);
             } else if ("HIGH".equals(severity)) {
-                c.setBackground(ThemeManager.isDarkMode ? new Color(204, 102, 0) : new Color(255, 220, 160));
-                c.setForeground(ThemeManager.isDarkMode ? Color.WHITE : Color.BLACK);
+                c.setBackground(new Color(255, 220, 160));
+                c.setForeground(Color.BLACK);
             } else if ("MEDIUM".equals(severity)) {
-                c.setBackground(ThemeManager.isDarkMode ? new Color(150, 150, 0) : new Color(255, 255, 180));
-                c.setForeground(ThemeManager.isDarkMode ? Color.WHITE : Color.BLACK);
+                c.setBackground(new Color(255, 255, 180));
+                c.setForeground(Color.BLACK);
             } else {
-                c.setBackground(ThemeManager.isDarkMode ? new Color(60, 60, 60) : new Color(240, 240, 240));
-                c.setForeground(ThemeManager.isDarkMode ? Color.LIGHT_GRAY : Color.BLACK);
+                c.setBackground(new Color(240, 240, 240));
+                c.setForeground(Color.BLACK);
             }
 
             return c;

@@ -5,6 +5,7 @@ import com.codeshield.model.ScanResult;
 import javax.swing.*;
 import java.awt.*;
 
+// This panel displays detailed information about a selected vulnerability
 public class DetailPanel extends JPanel {
 
     private JLabel titleLabel;
@@ -25,12 +26,14 @@ public class DetailPanel extends JPanel {
         titleLabel = new JLabel("Select a finding to view details.");
         titleLabel.setFont(new Font("Segoe UI", Font.BOLD, 16));
         titleLabel.setForeground(UIManager.getColor("Label.foreground"));
+        titleLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
         contentPanel.add(titleLabel);
         contentPanel.add(Box.createVerticalStrut(10));
 
         // Location
         locationLabel = new JLabel("");
         locationLabel.setFont(new Font("Segoe UI", Font.ITALIC, 12));
+        locationLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
         contentPanel.add(locationLabel);
         contentPanel.add(Box.createVerticalStrut(20));
 
@@ -59,6 +62,7 @@ public class DetailPanel extends JPanel {
     private JLabel createSectionHeader(String text) {
         JLabel label = new JLabel(text);
         label.setFont(new Font("Segoe UI", Font.BOLD, 14));
+        label.setAlignmentX(Component.LEFT_ALIGNMENT);
         return label;
     }
 
@@ -70,6 +74,7 @@ public class DetailPanel extends JPanel {
         area.setOpaque(false);
         area.setFont(new Font("Monospaced", Font.PLAIN, 13));
         area.setBorder(BorderFactory.createEmptyBorder(5, 10, 5, 0));
+        area.setAlignmentX(Component.LEFT_ALIGNMENT);
         return area;
     }
 

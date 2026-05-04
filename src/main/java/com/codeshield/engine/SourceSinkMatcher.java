@@ -9,12 +9,14 @@ import java.util.regex.Pattern;
 
 public class SourceSinkMatcher {
 
-    // Known data sources
+    // SOURCE: where user input enters the program
+    // Example: scanner.nextLine()
     private static final Set<String> KNOWN_SOURCES = new HashSet<>(Arrays.asList(
             "nextLine", "next", "nextInt", "readLine", "getParameter", "System.console().readLine"
     ));
 
-    // Known sinks (execution points)
+    // SINK: where unsafe execution happens
+    // Example: executeQuery(), Runtime.exec()
     private static final Map<String, Severity> KNOWN_SINKS = new HashMap<>();
     static {
         KNOWN_SINKS.put("executeQuery", Severity.CRITICAL); // SQLi
@@ -27,6 +29,8 @@ public class SourceSinkMatcher {
         KNOWN_SINKS.put("Class.forName", Severity.HIGH); // Reflection Injection
     }
 
+    // GOAL:
+    // Detect if data from a source reaches a sink
     public static List<ScanResult> match(List<String> methodLines, String filePath, Set<String> additionalWrapperSources) {
         List<ScanResult> findings = new ArrayList<>();
         Set<String> taintedVariables = new HashSet<>();

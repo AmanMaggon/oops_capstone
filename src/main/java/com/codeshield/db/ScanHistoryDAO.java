@@ -7,6 +7,7 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
+// This class handles saving and loading previous scan results from the database
 public class ScanHistoryDAO {
 
     public static class HistoryRecord {

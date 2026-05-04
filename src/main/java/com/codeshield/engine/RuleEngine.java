@@ -5,6 +5,7 @@ import com.codeshield.model.VulnerabilityRule;
 
 import java.util.List;
 
+// This class manages the regex rules loaded from the database
 public class RuleEngine {
 
     private RuleDAO ruleDAO;

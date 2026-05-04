@@ -13,6 +13,7 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.file.Paths;
 
+// This is the main application window that holds all the different tabs
 public class MainFrame extends JFrame {
 
     private CodeScanner scanner;
@@ -27,12 +28,10 @@ public class MainFrame extends JFrame {
     private HistoryPanel historyPanel;
 
     private JTabbedPane mainTabbedPane;
-    private com.codeshield.engine.DirectoryWatcher activeWatcher;
-    private Thread watcherThread;
     private JLabel statusLabel;
 
     public MainFrame() {
-        setTitle("CodeShield - Static Security Analyzer");
+        setTitle("CodeShield \u2013 Static Code Security Analyzer");
         setSize(1024, 768);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
@@ -52,7 +51,6 @@ public class MainFrame extends JFrame {
         JButton btnOpenFile = new JButton("Scan File");
         JButton btnOpenDir = new JButton("Scan Directory");
         JButton btnExport = new JButton("Export CSV");
-        JButton btnMonitor = new JButton("Start Background Monitor");
         
         statusLabel = new JLabel(" Idle ");
         statusLabel.setForeground(Color.GRAY);
@@ -61,8 +59,6 @@ public class MainFrame extends JFrame {
         toolBar.add(btnOpenDir);
         toolBar.addSeparator();
         toolBar.add(btnExport);
-        toolBar.addSeparator();
-        toolBar.add(btnMonitor);
         toolBar.add(Box.createHorizontalGlue());
         toolBar.add(statusLabel);
 
@@ -96,7 +92,6 @@ public class MainFrame extends JFrame {
         btnOpenFile.addActionListener(e -> scanFile());
         btnOpenDir.addActionListener(e -> scanDirectory());
         btnExport.addActionListener(e -> exportReport());
-        btnMonitor.addActionListener(e -> startMonitor(btnMonitor));
     }
 
     private ScanReport lastReport;
@@ -117,6 +112,8 @@ public class MainFrame extends JFrame {
             mainTabbedPane.setSelectedIndex(0);
             
             JOptionPane.showMessageDialog(this, "Scan complete! Found " + lastReport.getTotalFindings() + " issues.");
+        } else {
+            JOptionPane.showMessageDialog(this, "No file selected for scanning.", "Info", JOptionPane.INFORMATION_MESSAGE);
         }
     }
 
@@ -136,6 +133,8 @@ public class MainFrame extends JFrame {
             mainTabbedPane.setSelectedIndex(1); // Go to dashboard for dir scan
             
             JOptionPane.showMessageDialog(this, "Directory scan complete! Found " + lastReport.getTotalFindings() + " issues across " + lastReport.getTotalFilesScanned() + " files.");
+        } else {
+            JOptionPane.showMessageDialog(this, "No directory selected for scanning.", "Info", JOptionPane.INFORMATION_MESSAGE);
         }
     }
 
@@ -158,51 +157,18 @@ public class MainFrame extends JFrame {
         }
     }
 
-    private void startMonitor(JButton btn) {
-        if (activeWatcher != null) {
-            activeWatcher.stop();
-            activeWatcher = null;
-            btn.setText("Start Background Monitor");
-            statusLabel.setText(" Idle ");
-            statusLabel.setForeground(Color.GRAY);
-            return;
-        }
-
-        JFileChooser fileChooser = new JFileChooser(new File("."));
-        fileChooser.setFileSelectionMode(JFileChooser.DIRECTORIES_ONLY);
-        if (fileChooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
-            File dir = fileChooser.getSelectedFile();
-            activeWatcher = new com.codeshield.engine.DirectoryWatcher(Paths.get(dir.getAbsolutePath()), scanner, historyDAO, this);
-            watcherThread = new Thread(activeWatcher);
-            watcherThread.start();
-            
-            btn.setText("Stop Monitor");
-            statusLabel.setText(" Monitoring: " + dir.getName() + " ");
-            statusLabel.setForeground(new Color(0, 150, 0));
-        }
-    }
-
-    public void onBackgroundScanComplete(ScanReport report, String filename) {
-        lastReport = report;
-        codeViewerPanel.loadReportMetadata(lastReport);
-        findingsPanel.updateFindings(report);
-        dashboardPanel.updateDashboard(report);
-        historyPanel.loadHistory();
-        
-        // Show a non-intrusive notification instead of a blocking dialog
-        // so it doesn't interrupt the developer writing code.
-        statusLabel.setText(" Found " + report.getTotalFindings() + " issues in " + filename + "! ");
-        statusLabel.setForeground(Color.RED);
-    }
-
     public static void main(String[] args) {
         try {
-            UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
+            com.formdev.flatlaf.FlatLightLaf.setup();
         } catch (Exception e) {
             e.printStackTrace();
         }
+        
+        // Ensure database and tables are created on startup
+        DBConnection.initializeDatabase();
+        
         SwingUtilities.invokeLater(() -> {
-            new LoginFrame().setVisible(true);
+            new MainFrame().setVisible(true);
         });
     }
 }

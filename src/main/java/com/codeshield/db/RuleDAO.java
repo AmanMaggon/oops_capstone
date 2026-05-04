@@ -7,8 +7,10 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
+// This class handles database operations for vulnerability rules
 public class RuleDAO {
 
+    // Execute query to fetch all rules from the database
     public List<VulnerabilityRule> getAllRules() {
         List<VulnerabilityRule> rules = new ArrayList<>();
         String sql = "SELECT * FROM rules";
